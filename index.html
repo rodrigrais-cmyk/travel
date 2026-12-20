@@ -70,7 +70,7 @@ nav svg,.ic{width:24px;height:24px}
 .ch{display:flex;align-items:center;gap:12px;padding:8px 0 2px}.ch b{font-size:17px;font-weight:800;letter-spacing:-.015em;flex:1}
 .pr{font-size:12px;font-weight:700;color:var(--mute);padding:3px 8px;border-radius:6px;background:var(--chip)}
 .pr.p{background:var(--part);color:#1b1400}.pr.d{background:var(--done);color:#fff}
-.r{display:flex;align-items:center;gap:12px;min-height:46px;padding:3px 0 3px 48px;cursor:pointer}
+.r{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;cursor:pointer}
 .r.s{padding-left:0;min-height:54px}
 .r:active{opacity:.6}
 .fl{font-size:28px;width:36px;text-align:center;flex:none;line-height:1}
@@ -110,6 +110,30 @@ textarea{width:100%;height:76px;border:1px solid var(--line);background:var(--ch
 #cm{position:fixed;inset:0;background:#000b;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:25;color:#fff;font-weight:800;font-size:22px;gap:6px}#cm.o{display:flex}
 #cm .big{width:230px;animation:thump .55s cubic-bezier(.2,.9,.3,1.2) both}#cm .big svg{width:100%;display:block}
 @keyframes thump{0%{transform:scale(2.6) rotate(-24deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+
+.ph{background:linear-gradient(135deg,var(--chip),var(--line)) center/cover no-repeat;position:relative;overflow:hidden;flex:none;border-radius:10px}
+.ov::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#0000 38%,#000c);pointer-events:none}
+.ov>*{position:relative;z-index:1}
+.th{width:46px;height:46px;border-radius:12px}
+.hs{display:flex;gap:10px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.pc{width:138px;height:188px;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:11px;color:#fff;cursor:pointer}
+.pc b,.ot b,.pt b{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.15;text-shadow:0 1px 6px #0008}
+.pf{position:absolute!important;top:9px;left:10px;font-size:20px}
+.pk{position:absolute!important;top:7px;right:7px;width:32px;height:32px;border-radius:50%;border:0;background:#0009;color:#fff;font:700 17px/1 inherit;display:grid;place-items:center;padding:0}.pk.on{background:var(--done)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pt{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;color:#fff;cursor:pointer}
+.sh{height:112px;border-radius:14px;margin-bottom:8px;color:#fff;display:flex;align-items:flex-end;padding:12px}
+#sheet .sh .x{position:absolute;top:8px;right:8px;margin:0;background:#0009;color:#fff}
+#dt{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:22}#dt.o{display:block}
+.dh{height:52%;min-height:300px;border-radius:0 0 26px 26px;color:#fff;display:flex;align-items:flex-end;padding:20px 18px}
+.dh h2{margin:2px 0 0;font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.dx{position:absolute!important;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1}
+.db{padding:18px 16px calc(30px + env(safe-area-inset-bottom,0px))}.db p{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 16px}
+#ob{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:21;padding:calc(26px + env(safe-area-inset-top,0px)) 16px 0}#ob.o{display:block}
+#ob h1{font-size:42px;font-weight:900;letter-spacing:-.045em;line-height:.98;margin:0 0 8px}#ob p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ot{aspect-ratio:.82;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;color:#fff;cursor:pointer;transition:transform .15s}
+.ot .oc{position:absolute!important;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#0007;border:2px solid #fff8;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:transparent}
+.ot.on{transform:scale(.95);box-shadow:0 0 0 3px var(--done)}.ot.on .oc{background:var(--done);border-color:var(--done);color:#fff}
+#ob .of{position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,var(--bg) 35%);display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -117,7 +141,7 @@ textarea{width:100%;height:76px;border:1px solid var(--line);background:var(--ch
 <div id="app">
 <main>
  <section class="view on" id="v-m"><div id="stage">
-  <svg id="svg" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet"><g id="z"><path id="grat"/><g id="cs"></g><g id="ls"></g><g id="ks"></g></g></svg>
+  <svg id="svg" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="cpc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs><g id="z"><path id="grat"/><g id="cs"></g><g id="ls"></g><g id="ks"></g></g></svg>
   <canvas id="gl"></canvas>
   <div class="tl" id="tl"></div>
   <div id="seg"><button data-m="map" class="a">Map</button><button data-m="globe">Globe</button></div>
@@ -131,6 +155,8 @@ textarea{width:100%;height:76px;border:1px solid var(--line);background:var(--ch
 <section class="view" id="v-e"><div class="pg" id="ex"></div></section>
 </main>
 <div id="cm"></div>
+<div id="dt"></div>
+<div id="ob"></div>
 <nav id="tabs"></nav>
 <div id="ov"><img alt="Your travel poster"><p>Press and hold the image, then choose Add to Photos.</p><button class="btn p" id="ovx">Close</button></div>
 </div>
@@ -143,7 +169,7 @@ const W=960,H=500,KEY='stamped.v1';
 const KEYS=CITIES.map(c=>c[0]+'|'+NAMES[c[1]]),CC=NAMES.map(()=>[]);CITIES.forEach((c,i)=>CC[c[1]].push(i));
 const HAS=NAMES.map((n,i)=>i).filter(i=>CC[i].length),N=HAS.length;
 let CL=[],S={k:{},w:{},th:'ocean'},tab='m',vm='map',sc=.4,curK=1,undoS=null,tt,fp='a',open=-1,ST=[];
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.k=o.k||{};S.w=o.w||{};S.th=(o.th&&o.th!='auto')?o.th:'ocean'}else{const v=localStorage.getItem('atlas.v2')||localStorage.getItem('atlas.v1');if(v){const o=JSON.parse(v);Object.keys(o.k||{}).forEach(k=>{if(KEYS.includes(k))S.k[k]=1})}}}catch(e){}
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.k=o.k||{};S.w=o.w||{};S.seen=o.seen;S.th=(o.th&&o.th!='auto')?o.th:'ocean'}else{const v=localStorage.getItem('atlas.v2')||localStorage.getItem('atlas.v1');if(v){const o=JSON.parse(v);Object.keys(o.k||{}).forEach(k=>{if(KEYS.includes(k))S.k[k]=1})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const RAMP=d3.scaleLinear().domain([0,.3,.65,1]).range(['#ffd43b','#c4e24a','#5fd45a','#0fa968']).interpolate(d3.interpolateRgb);
@@ -163,8 +189,8 @@ const cp=d3.select('#cs').selectAll('path').data(feats).join('path').attr('class
 const LR=feats.filter(f=>CC[f.__i].length).map(f=>{const g=bigPoly(f);return{i:f.__i,p:proj(d3.geoCentroid(g)),a:path.area(g)}});
 const lg=d3.select('#ls').selectAll('text').data(LR).join('text').attr('class','cl').attr('text-anchor','middle').attr('x',d=>d.p[0]).attr('y',d=>d.p[1]).text(d=>NAMES[d.i]);
 const kg=d3.select('#ks').selectAll('g').data(CITIES).join('g').attr('class','cd').attr('transform',c=>{const p=proj([c[3],c[2]]);return `translate(${p[0]},${p[1]})`}).on('click',(e,c)=>tog(CITIES.indexOf(c)));
-kg.append('circle').attr('class','d');kg.append('text').attr('text-anchor','middle').text(c=>c[0]);
-const KR=[];kg.each(function(){KR.push({e:this,d:this.childNodes[0],t:this.childNodes[1]})});
+kg.append('circle').attr('class','d');kg.append('text').attr('text-anchor','middle').text(c=>c[0]);kg.append('image').attr('clip-path','url(#cpc)').attr('preserveAspectRatio','xMidYMid slice').style('display','none').style('pointer-events','none');
+const KR=[];kg.each(function(){KR.push({e:this,d:this.childNodes[0],t:this.childNodes[1],im:this.childNodes[2]})});
 const zoom=d3.zoom().scaleExtent([1,80]).translateExtent([[-40,-30],[W+40,H+30]]).on('zoom',e=>{d3.select('#z').attr('transform',e.transform);curK=e.transform.k;sizes()});
 d3.select('#svg').call(zoom).on('dblclick.zoom',null).on('click.bg',e=>{if(e.target.tagName==='svg'||e.target.id==='grat')closeC()});
 let raf=0;function sizes(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;sizes2()})}
@@ -172,8 +198,10 @@ function sizes2(){const u=1/(curK*sc);
  lg.each(function(d){const show=d.a*curK*curK>4500||curK>=7;this.style.display=show?'':'none';if(!show)return;this.setAttribute('font-size',10*u);this.setAttribute('stroke-width',2.5*u);this.style.fill=CL[d.i]?'#0b1a12':'';this.style.stroke=CL[d.i]?'none':''});
  CITIES.forEach((c,i)=>{const on=vis(i),wl=!on&&!!S.w[KEYS[i]],inO=c[1]===open,r=KR[i],show=on||inO||wl;
  r.e.style.display=show?'':'none';if(!show)return;r.e.classList.toggle('on',on);r.e.classList.toggle('w',wl);r.e.setAttribute('stroke-width',20*u);
- r.d.setAttribute('r',(on?5:inO?4.2:2.8)*u);r.d.setAttribute('stroke-width',(on?1.6:1)*u);
- const lt=inO||((on||wl)&&curK>=2);r.t.style.display=lt?'':'none';r.t.setAttribute('font-size',11*u);r.t.setAttribute('y',-8*u);r.t.setAttribute('stroke-width',3*u);r.t.style.opacity=on?1:.75})}
+ const big=on&&curK>=2.2&&!!r.p;if(on&&curK>=2.2&&!r.q){r.q=1;phGet(i).then(p=>{if(p&&p.u){r.p=p.u;r.im.setAttribute('href',p.u);sizes()}})}
+ r.im.style.display=big?'':'none';if(big){const s=15*u;r.im.setAttribute('x',-s);r.im.setAttribute('y',-s);r.im.setAttribute('width',2*s);r.im.setAttribute('height',2*s)}
+ r.d.setAttribute('r',(big?15:on?5:inO?4.2:2.8)*u);r.d.setAttribute('stroke-width',(big?3:on?1.6:1)*u);r.d.style.fill=big?'none':'';r.d.style.stroke=big?(CL[c[1]]||''):'';
+ const lt=inO||((on||wl)&&curK>=2);r.t.style.display=lt?'':'none';r.t.setAttribute('font-size',11*u);r.t.setAttribute('y',-(big?21:8)*u);r.t.setAttribute('stroke-width',3*u);r.t.style.opacity=on?1:.75})}
 new ResizeObserver(()=>{const b=$('#svg').getBoundingClientRect();if(b.width){sc=Math.min(b.width/W,b.height/H);sizes()}gsize()}).observe($('#stage'));
 // globe
 const gl=$('#gl'),gx=gl.getContext('2d'),gp=d3.geoOrthographic().clipAngle(90),gpath=d3.geoPath(gp,gx),grat=d3.geoGraticule10();
@@ -202,6 +230,28 @@ function tog(j){undoS=JSON.stringify(S);const k=KEYS[j],ci=CITIES[j][1],was=ST[c
  if(ST[ci]==2&&was!=2&&S.k[k])complete(ci);
  toast(ST[ci]==2&&was!=2?flag(ci)+' '+NAMES[ci]+' complete':CITIES[j][0]+(S.k[k]?' marked':' unmarked'))}
 function ripple(j){const c=CITIES[j],p=proj([c[3],c[2]]),u=1/(curK*sc);d3.select('#z').append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4*u).attr('fill','none').attr('stroke',CL[c[1]]||'#fff').attr('stroke-width',3*u).style('pointer-events','none').transition().duration(800).ease(d3.easeCubicOut).attr('r',34*u).attr('stroke-width',.5*u).style('opacity',0).remove()}
+const PH=(()=>{try{return JSON.parse(localStorage.getItem('stamped.ph')||'{}')}catch(e){return{}}})(),PQ={},phW=[];let phN=0,dtJ=-1;
+const savePH=()=>{try{localStorage.setItem('stamped.ph',JSON.stringify(PH))}catch(e){}};
+async function fetchPh(j){const c=CITIES[j],cn=NAMES[c[1]];
+ for(const q of [c[0]+' '+cn,c[0]]){const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=640&exintro=1&explaintext=1&exsentences=2');
+  const d=await r.json(),p=d.query&&Object.values(d.query.pages)[0];
+  if(p&&p.thumbnail&&norm(p.title).includes(norm(c[0].split(' ')[0])))return{u:p.thumbnail.source,x:(p.extract||'').slice(0,330)}}
+ return{u:'',x:''}}
+function phGet(j){const k=KEYS[j];if(PH[k])return Promise.resolve(PH[k]);if(PQ[k])return PQ[k];
+ return PQ[k]=new Promise(res=>{const run=()=>{phN++;fetchPh(j).then(p=>{PH[k]=p;savePH();res(p)}).catch(()=>{delete PQ[k];res(null)}).finally(()=>{phN--;const n=phW.shift();n&&n()})};phN<6?run():phW.push(run)})}
+const phU=j=>{const p=PH[KEYS[j]];return p&&p.u?p.u:''};
+function thumb(j,cls,inner){const u=phU(j);return `<div class="ph ${cls||''} ${u?'ld':''}" data-ph="${j}"${u?` style="background-image:url('${u}')"`:''}>${inner||''}</div>`}
+const IO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);loadPh(e.target)}}),{rootMargin:'250px'}):null;
+function loadPh(el){phGet(+el.dataset.ph).then(p=>{if(p&&p.u){el.style.backgroundImage=`url("${p.u}")`;el.classList.add('ld')}})}
+function hydrate(root){if(root)root.querySelectorAll('[data-ph]:not(.ld)').forEach(el=>IO?IO.observe(el):loadPh(el))}
+function detail(j){const c=CITIES[j],ci=c[1],o=$('#dt'),p=PH[KEYS[j]];dtJ=j;
+ o.innerHTML=thumb(j,'dh ov',`<button class="dx" id="dx" aria-label="Close">×</button><div><div style="font-weight:700;opacity:.92">${flag(ci)} ${NAMES[ci]}</div><h2>${c[0]}</h2></div>`).replace('class="ph','style="border-radius:0 0 26px 26px" class="ph')+`<div class="db"><p id="dxt">${p?p.x||'No description found.':'Loading…'}</p><div class="row"><button class="btn ${vis(j)?'p':''}" data-a="v">${vis(j)?'✓ Been here':'I’ve been here'}</button><button class="btn" data-a="w">${S.w[KEYS[j]]?'♥ On wishlist':'♡ Want to go'}</button></div></div>`;
+ o.classList.add('o');hydrate(o);phGet(j).then(q=>{if(dtJ===j&&q){const e=$('#dxt');if(e)e.textContent=q.x||'No description found.'}})}
+$('#dt').onclick=e=>{if(e.target.closest('#dx')){$('#dt').classList.remove('o');dtJ=-1;return}const b=e.target.closest('[data-a]');if(!b)return;const j=dtJ,ok=$('#dt').scrollTop;b.dataset.a=='v'?tog(j):togW(j);detail(j);$('#dt').scrollTop=ok};
+const OB=['Paris','London','New York','Tokyo','Barcelona','Rome','Lisbon','Dubai','Bangkok','Istanbul','Amsterdam','Madrid','Berlin','Prague','Vienna','Budapest','Singapore','Hong Kong','Sydney','Los Angeles','Mexico City','Rio de Janeiro','Cairo','Marrakesh'].map(n=>CITIES.findIndex(c=>c[0]==n)).filter(j=>j>=0);
+function onboard(){const o=$('#ob');o.innerHTML=`<h1>Where have you been?</h1><p>Tap the cities you’ve visited. Your map fills in as you go.</p><div class="og">${OB.map(j=>thumb(j,'ot ov',`<span class="pf">${flag(CITIES[j][1])}</span><i class="oc">✓</i><b>${CITIES[j][0]}</b>`).replace('class="','data-o="'+j+'" class="')).join('')}</div><div class="of"><button class="btn p" id="od"></button></div>`;o.classList.add('o');hydrate(o);syncOb()}
+function syncOb(){document.querySelectorAll('#ob [data-o]').forEach(e=>e.classList.toggle('on',vis(+e.dataset.o)));const n=OB.filter(vis).length;$('#od').textContent=n?`See my map (${n})`:'Skip for now'}
+$('#ob').onclick=e=>{const t=e.target.closest('[data-o]');if(t){const k=KEYS[+t.dataset.o];if(S.k[k])delete S.k[k];else S.k[k]=1;save();syncOb();return}if(e.target.closest('#od')){S.seen=1;save();$('#ob').classList.remove('o');refresh()}};
 function togW(j){undoS=JSON.stringify(S);const k=KEYS[j];if(S.w[k])delete S.w[k];else S.w[k]=1;save();refresh();toast(CITIES[j][0]+(S.w[k]?' added to wishlist':' removed from wishlist'))}
 function stamp(i){const t=CC[i].length,d=CC[i].filter(vis).length,c=CL[i]||'#888',n=NAMES[i],h=[...n].reduce((a,x)=>(a*31+x.charCodeAt(0))|0,7),rot=(Math.abs(h)%25)-12,fs=n.length>16?7.5:n.length>11?9:11;
  return `<svg viewBox="0 0 100 100" class="sp" style="transform:rotate(${rot}deg)"><circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="40" text-anchor="middle" font-size="17">${flag(i)}</text><text x="50" y="56" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${c}">${n.toUpperCase()}</text><text x="50" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="${c}">${d==t?'COMPLETE ✓':d+' / '+t}</text></svg>`}
@@ -214,13 +264,13 @@ function fly(b,kmax){const dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1],k=Math.max(1,Ma
 function openC(i,doFly){open=i;renderSheet();sizes();gdraw();render();$('#sheet').classList.add('o');if(doFly){const g=bigPoly(feats[i]);if(vm=='map')fly(path.bounds(g),10);else gfly(...d3.geoCentroid(g))}}
 function closeC(){if(open<0)return;open=-1;$('#sheet').classList.remove('o');sizes();gdraw();render()}
 function renderSheet(){if(open<0)return;const i=open,t=CC[i].length,d=CC[i].filter(vis).length,s=ST[i];
- $('#sheet').innerHTML=`<h4><span style="font-size:30px">${flag(i)}</span>${NAMES[i]}<button class="x" id="cx" aria-label="Close">×</button></h4><div class="sub">${s==2?'Complete · all '+t+(t==1?' city':' cities'):d+' of '+t+(t==1?' city':' cities')+' visited'}</div><div class="sg2">${CC[i].map(j=>`<i style="background:${vis(j)?CL[i]:'var(--chip)'}"></i>`).join('')}</div>`+
- CC[i].map(j=>row(j,CITIES[j][0],'','')).join('');}
-$('#sheet').onclick=e=>{if(e.target.closest('#cx'))return closeC();const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const r=e.target.closest('.r');if(r)tog(+r.dataset.j)};
+ $('#sheet').innerHTML=`${thumb(CC[i][0],'sh ov',`<span style="font-size:34px;line-height:1">${flag(i)}</span><b style="font-size:26px;letter-spacing:-.03em;margin-left:10px">${NAMES[i]}</b><button class="x" id="cx" aria-label="Close">×</button>`)}<div class="sub">${s==2?'Complete · all '+t+(t==1?' city':' cities'):d+' of '+t+(t==1?' city':' cities')+' visited'}</div><div class="sg2">${CC[i].map(j=>`<i style="background:${vis(j)?CL[i]:'var(--chip)'}"></i>`).join('')}</div>`+
+ CC[i].map(j=>row(j,CITIES[j][0],'','')).join('');hydrate($('#sheet'))}
+$('#sheet').onclick=e=>{if(e.target.closest('#cx'))return closeC();const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const th=e.target.closest('.th');if(th)return detail(+th.dataset.ph);const r=e.target.closest('.r');if(r)tog(+r.dataset.j)};
 $('#stage').addEventListener('pointerdown',()=>{},{passive:true});
 const num=n=>n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n/1e3)+'K';
 const tick='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function row(j,name,sub,fl,cls){const on=vis(j);return `<div class="r ${cls||''} ${on?'on':''}" data-j="${j}">${fl?`<div class="fl">${fl}</div>`:''}<div class="t"><b>${name}</b><span>${sub}</span></div>${on?'':`<button class="hr ${S.w[KEYS[j]]?'on':''}" data-w="${j}" aria-label="Wishlist">${S.w[KEYS[j]]?'♥':'♡'}</button>`}<div class="ck">${on?tick:''}</div></div>`}
+function row(j,name,sub,fl,cls){const on=vis(j);return `<div class="r ${cls||''} ${on?'on':''}" data-j="${j}">${thumb(j,'th')}<div class="t"><b>${name}</b><span>${sub}</span></div>${on?'':`<button class="hr ${S.w[KEYS[j]]?'on':''}" data-w="${j}" aria-label="Wishlist">${S.w[KEYS[j]]?'♥':'♡'}</button>`}<div class="ck">${on?tick:''}</div></div>`}
 const ring=(p,s,w)=>{const r=(s-w)/2,C=2*Math.PI*r;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="transform:rotate(-90deg);flex:none"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--chip)" stroke-width="${w}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--done)" stroke-width="${w}" stroke-linecap="butt" stroke-dasharray="${C*p} ${C}" style="transition:stroke-dasharray .6s"/></svg>`};
 // tabs
 const I={m:'<path d="M3 12a9 9 0 1018 0 9 9 0 10-18 0M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/>',p:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0114 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',e:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',s:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
@@ -230,10 +280,12 @@ function go(t){tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.t
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;vm=b.dataset.m;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('a',x==b));$('#stage').classList.toggle('globe',vm=='globe');setTimeout(()=>{gsize();sizes()},0)};
 $('#qp').oninput=render;
-$('#ex').onclick=e=>{const b=e.target.closest('[data-j]');if(b)return tog(+b.dataset.j);const n=e.target.closest('[data-c]');if(n){go('m');setTimeout(()=>openC(+n.dataset.c,1),80)}};
-$('#lp').onclick=e=>{const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const r=e.target.closest('.r');if(r)return tog(+r.dataset.j);const h=e.target.closest('.ch');if(h){go('m');setTimeout(()=>openC(+h.dataset.c,1),80)}};
+$('#ex').onclick=e=>{const b=e.target.closest('.pk');if(b)return tog(+b.dataset.j);const d=e.target.closest('[data-d]');if(d)return detail(+d.dataset.d);const n=e.target.closest('[data-c]');if(n){go('m');setTimeout(()=>openC(+n.dataset.c,1),80)}};
+$('#lp').onclick=e=>{const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const th=e.target.closest('.th');if(th)return detail(+th.dataset.ph);const r=e.target.closest('.r');if(r)return tog(+r.dataset.j);const h=e.target.closest('.ch');if(h){go('m');setTimeout(()=>openC(+h.dataset.c,1),80)}};
 const MS=[[1,'First step'],[5,'On the road'],[10,'Explorer'],[25,'Well-travelled'],[50,'Globetrotter'],[75,'Seasoned traveller'],[100,'Century club'],[150,'Most of the world'],[N,'Completionist']];
-function render(){const vc=HAS.filter(i=>ST[i]>0).length,dc=HAS.filter(i=>ST[i]==2).length,nk=CITIES.filter((c,i)=>vis(i)).length;
+const HV={p:'#lp',e:'#ex',s:'#st'};
+function render(){render0();if(HV[tab])hydrate($(HV[tab]))}
+function render0(){const vc=HAS.filter(i=>ST[i]>0).length,dc=HAS.filter(i=>ST[i]==2).length,nk=CITIES.filter((c,i)=>vis(i)).length;
  $('#hint').style.display=(nk==0&&open<0&&tab=='m')?'':'none';
  $('#tl').innerHTML=`<b>${vc}</b><span>${vc==1?'country':'countries'}<br>${nk} ${nk==1?'city':'cities'}</span>`;
  if(tab=='p'){const q=norm($('#qp').value.trim());
@@ -241,21 +293,21 @@ function render(){const vc=HAS.filter(i=>ST[i]>0).length,dc=HAS.filter(i=>ST[i]=
   $('#fp').onclick=e=>{const b=e.target.closest('button');if(b){fp=b.dataset.f;render()}};
   const L=HAS.filter(i=>{if(fp=='v'&&!ST[i])return false;if(fp=='d'&&ST[i]!=2)return false;if(fp=='w'&&!CC[i].some(j=>S.w[KEYS[j]]))return false;if(fp!='a'&&fp!='v'&&fp!='d'&&fp!='w'&&META[i][1]!=+fp)return false;
    return !q||norm(NAMES[i]).includes(q)||CC[i].some(j=>norm(CITIES[j][0]).includes(q))}).sort((a,b)=>NAMES[a].localeCompare(NAMES[b]));
-  $('#lp').innerHTML=L.map(i=>{const t=CC[i].length;if(t==1)return `<div class="cn">${row(CC[i][0],NAMES[i],CITIES[CC[i][0]][0],flag(i),'s')}</div>`;
+  $('#lp').innerHTML=L.map(i=>{const t=CC[i].length;if(t==1)return `<div class="cn">${row(CC[i][0],flag(i)+' '+NAMES[i],CITIES[CC[i][0]][0],'','s')}</div>`;
    const d=CC[i].filter(vis).length;return `<div class="cn"><div class="ch" data-c="${i}"><div class="fl">${flag(i)}</div><b>${NAMES[i]}</b><span class="pr" style="${CL[i]?'background:'+CL[i]+';color:#101408':''}">${d} of ${t}</span></div>${CC[i].map(j=>row(j,CITIES[j][0],'','')).join('')}</div>`}).join('')||'<div class="emp">Nothing found. Only major cities are listed.</div>'}
  if(tab=='e'){const nu=HAS.filter(i=>ST[i]==1).map(i=>({i,l:CC[i].filter(j=>!vis(j))})).sort((a,b)=>a.l.length-b.l.length).slice(0,5);
-  $('#ex').innerHTML=`<h2 class="t1">Explore</h2>`+(nu.length?`<h3>Almost complete</h3>`+nu.map(x=>`<div class="nx" data-c="${x.i}"><div class="fl">${flag(x.i)}</div><div class="t"><b>${NAMES[x.i]}</b><span>${x.l.length} left: ${x.l.map(j=>CITIES[j][0]).join(', ')}</span></div></div>`).join(''):'')+COLL.map(c=>{const d=c.js.filter(vis).length,n=c.js.length;return `<h3 class="cs" style="margin-bottom:2px">${c.t}<span>${d} / ${n}</span></h3><p>${c.s}</p><div class="bar"><i style="width:${d/n*100}%;background:${RAMP(d/n)}"></i></div><div class="cc">${c.js.map(j=>`<button class="ch2 ${vis(j)?'on':''}" data-j="${j}">${flag(CITIES[j][1])} ${CITIES[j][0]}</button>`).join('')}</div>`}).join('')}
+  $('#ex').innerHTML=`<h2 class="t1">Explore</h2>`+(nu.length?`<h3>Almost complete</h3>`+nu.map(x=>`<div class="nx" data-c="${x.i}">${thumb(x.l[0],'th')}<div class="t"><b>${flag(x.i)} ${NAMES[x.i]}</b><span>${x.l.length} left: ${x.l.map(j=>CITIES[j][0]).join(', ')}</span></div></div>`).join(''):'')+COLL.map(c=>{const d=c.js.filter(vis).length,n=c.js.length;return `<h3 class="cs" style="margin-bottom:2px">${c.t}<span>${d} / ${n}</span></h3><p>${c.s}</p><div class="bar"><i style="width:${d/n*100}%;background:${RAMP(d/n)}"></i></div><div class="hs">${c.js.map(j=>thumb(j,'pc ov',`<span class="pf">${flag(CITIES[j][1])}</span><button class="pk ${vis(j)?'on':''}" data-j="${j}">${vis(j)?'✓':'+'}</button><b>${CITIES[j][0]}</b>`).replace('class="','data-d="'+j+'" class="')).join('')}</div>`}).join('')}
  if(tab=='s'){const sl=HAS.filter(i=>ST[i]>0).sort((a,b)=>(CC[b].filter(vis).length/CC[b].length)-(CC[a].filter(vis).length/CC[a].length)||NAMES[a].localeCompare(NAMES[b])),pct=vc/N,nx=MS.find(m=>vc<m[0]),ct=CONT.map((c,i)=>{const all=HAS.filter(j=>META[j][1]==i);return[all.length,all.filter(j=>ST[j]==1).length,all.filter(j=>ST[j]==2).length]}),cr=ct.filter(x=>x[1]+x[2]>0).length;
   $('#st').innerHTML=`<div class="hero"><div><b>${vc}</b><span>of ${N} countries visited</span></div>${ring(pct,96,12)}</div>
   <div class="g3"><div><b>${nk}</b><span>of ${CITIES.length} cities</span></div><div><b>${dc}</b><span>countries complete</span></div><div><b>${cr}/6</b><span>continents</span></div></div>
   <div class="row" style="margin-top:14px"><button class="btn p" id="po">Make a poster to share</button></div>
-  <h3>Your passport</h3>${sl.length?`<div class="sg">${sl.map(i=>`<div class="st" data-c="${i}">${stamp(i)}</div>`).join('')}</div>`:'<p>Tick a city to collect your first stamp.</p>'}
+  <h3>Your passport</h3>${sl.length?`<div class="sg">${sl.map(i=>`<div class="st" data-c="${i}">${stamp(i)}</div>`).join('')}</div>`:'<p>Tick a city to collect your first stamp.</p>'}${nk?`<h3>Cities visited</h3><div class="pgrid">${CITIES.map((c,j)=>j).filter(vis).map(j=>thumb(j,'pt ov',`<b>${CITIES[j][0]}</b>`).replace('class="','data-d="'+j+'" class="')).join('')}</div>`:''}
   <h3>Continents</h3>${ct.map((x,i)=>`<div class="cb"><div class="l">${CONT[i]}<span>${x[1]+x[2]} of ${x[0]}${x[2]?' · '+x[2]+' complete':''}</span></div><div class="bar"><i style="width:${x[2]/x[0]*100}%;background:var(--done)"></i><i style="width:${x[1]/x[0]*100}%;background:var(--part)"></i></div></div>`).join('')}
   <h3>Ranks</h3>${MS.map(m=>{const e=vc>=m[0],n=nx&&nx[0]==m[0];return `<div class="ms ${e?'e':''} ${n?'n':''}"><div class="bd">${e?'✓':m[0]}</div><div class="t"><b>${m[1]}</b><span>${m[0]==N?'Every country':m[0]+(m[0]==1?' country':' countries')}${n?' · '+(m[0]-vc)+' to go':''}</span></div></div>`}).join('')}
   <h3>Appearance</h3><div class="sw">${[['ocean','Ocean'],['light','Light'],['dark','Midnight'],['blueprint','Blueprint'],['auto','Match phone']].map(t=>`<button data-th="${t[0]}" class="${S.th==t[0]?'a':''}">${t[1]}</button>`).join('')}</div>
   <h3>Backup</h3><p>Your map lives on this phone only. Copy a backup now and then. Paste it back here to restore it, for example on a new phone.</p><textarea id="bk" placeholder="Paste a backup here to restore"></textarea>
   <div class="row"><button class="btn" id="cp">Copy backup</button><button class="btn p" id="rs">Restore</button></div><div class="row"><button class="btn d" id="rst">Erase everything</button></div>`;
-  $('#st').onclick=e=>{const t=e.target.closest('[data-th]');if(t){S.th=t.dataset.th;save();theme();refresh();return}const s=e.target.closest('.st');if(s){go('m');setTimeout(()=>openC(+s.dataset.c,1),80)}};
+  $('#st').onclick=e=>{const dd=e.target.closest('[data-d]');if(dd)return detail(+dd.dataset.d);const t=e.target.closest('[data-th]');if(t){S.th=t.dataset.th;save();theme();refresh();return}const s=e.target.closest('.st');if(s){go('m');setTimeout(()=>openC(+s.dataset.c,1),80)}};
   $('#po').onclick=poster;
   $('#cp').onclick=async()=>{const s=JSON.stringify(S);$('#bk').value=s;try{await navigator.clipboard.writeText(s);$('#cp').textContent='Copied'}catch(e){$('#bk').select();$('#cp').textContent='Copy it from the box'}};
   $('#rs').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o.k)throw 0;S={k:o.k,w:o.w||{},th:o.th||'ocean'};save();theme();refresh()}catch(e){$('#rs').textContent='Not a valid backup'}};
@@ -278,7 +330,7 @@ function refresh(){calc();cp.style('fill',f=>CL[f.__i]||null).classed('v',f=>ST[
 $('#ovx').onclick=()=>$('#ov').classList.remove('o');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.th=='auto')theme()});
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-theme();go('m');refresh();
+theme();go('m');refresh();if(!S.seen&&!Object.keys(S.k).length)onboard();
 </script>
 </body>
 </html>
