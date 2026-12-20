@@ -9,7 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stamped">
-<meta name="theme-color" content="#f5f6f8" id="tc">
+<meta name="theme-color" content="#0a1b2e" id="tc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--sea:#d9e4ec;--land:#f9fafb;--edge:#b3c1cd;--ink:#14202b;--mute:#66747f;--card:#fff;--line:#14202b1c;--chip:#14202b0d;--part:#f7c400;--done:#0fa24f;--orb:#c9d9e4;
@@ -98,6 +100,16 @@ nav svg,.ic{width:24px;height:24px}
 textarea{width:100%;height:76px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:10px;font:12px/1.3 ui-monospace,monospace;-webkit-user-select:text;user-select:text}
 .pg p{color:var(--mute);font-size:13px;margin:0 0 10px}
 #ov{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));z-index:20}#ov.o{display:flex}#ov img{max-width:100%;max-height:74%;border-radius:10px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}#ov p{color:#fff;margin:0;font-weight:600;font-size:14px;text-align:center}#ov .btn{flex:none;width:160px;border:0}
+#ex .t1,.t1{margin:0 0 4px;font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.hr{border:0;background:none;color:var(--mute);font-size:21px;width:34px;height:34px;padding:0;flex:none}.hr.on{color:#ff5a7a}
+.cd.w .d{fill:var(--bg);stroke:var(--part)}
+.cc{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ch2{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:600;font-size:13px;padding:7px 11px;border-radius:8px}.ch2.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cs{display:flex;justify-content:space-between;align-items:baseline}.cs span{color:var(--mute);font-weight:700;font-size:13px}
+.nx{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.st{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}.sp{width:100%;display:block}
+#cm{position:fixed;inset:0;background:#000b;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:25;color:#fff;font-weight:800;font-size:22px;gap:6px}#cm.o{display:flex}
+#cm .big{width:230px;animation:thump .55s cubic-bezier(.2,.9,.3,1.2) both}#cm .big svg{width:100%;display:block}
+@keyframes thump{0%{transform:scale(2.6) rotate(-24deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -116,7 +128,9 @@ textarea{width:100%;height:76px;border:1px solid var(--line);background:var(--ch
  </div></section>
  <section class="view" id="v-p"><div class="head"><h2>Places</h2><div class="q"><input id="qp" type="search" placeholder="Search a city or country" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="chips" id="fp"></div></div><div class="items" id="lp"></div></section>
  <section class="view" id="v-s"><div class="pg" id="st"></div></section>
+<section class="view" id="v-e"><div class="pg" id="ex"></div></section>
 </main>
+<div id="cm"></div>
 <nav id="tabs"></nav>
 <div id="ov"><img alt="Your travel poster"><p>Press and hold the image, then choose Add to Photos.</p><button class="btn p" id="ovx">Close</button></div>
 </div>
@@ -128,8 +142,8 @@ const CONT=['Europe','Asia','Africa','North America','South America','Oceania'],
 const W=960,H=500,KEY='stamped.v1';
 const KEYS=CITIES.map(c=>c[0]+'|'+NAMES[c[1]]),CC=NAMES.map(()=>[]);CITIES.forEach((c,i)=>CC[c[1]].push(i));
 const HAS=NAMES.map((n,i)=>i).filter(i=>CC[i].length),N=HAS.length;
-let CL=[],S={k:{},th:'ocean'},tab='m',vm='map',sc=.4,curK=1,undoS=null,tt,fp='a',open=-1,ST=[];
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.k=o.k||{};S.th=(o.th&&o.th!='auto')?o.th:'ocean'}else{const v=localStorage.getItem('atlas.v2')||localStorage.getItem('atlas.v1');if(v){const o=JSON.parse(v);Object.keys(o.k||{}).forEach(k=>{if(KEYS.includes(k))S.k[k]=1})}}}catch(e){}
+let CL=[],S={k:{},w:{},th:'ocean'},tab='m',vm='map',sc=.4,curK=1,undoS=null,tt,fp='a',open=-1,ST=[];
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.k=o.k||{};S.w=o.w||{};S.th=(o.th&&o.th!='auto')?o.th:'ocean'}else{const v=localStorage.getItem('atlas.v2')||localStorage.getItem('atlas.v1');if(v){const o=JSON.parse(v);Object.keys(o.k||{}).forEach(k=>{if(KEYS.includes(k))S.k[k]=1})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const RAMP=d3.scaleLinear().domain([0,.3,.65,1]).range(['#ffd43b','#c4e24a','#5fd45a','#0fa968']).interpolate(d3.interpolateRgb);
@@ -156,10 +170,10 @@ d3.select('#svg').call(zoom).on('dblclick.zoom',null).on('click.bg',e=>{if(e.tar
 let raf=0;function sizes(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;sizes2()})}
 function sizes2(){const u=1/(curK*sc);
  lg.each(function(d){const show=d.a*curK*curK>4500||curK>=7;this.style.display=show?'':'none';if(!show)return;this.setAttribute('font-size',10*u);this.setAttribute('stroke-width',2.5*u);this.style.fill=CL[d.i]?'#0b1a12':'';this.style.stroke=CL[d.i]?'none':''});
- CITIES.forEach((c,i)=>{const on=vis(i),inO=c[1]===open,r=KR[i],show=on||inO;
- r.e.style.display=show?'':'none';if(!show)return;r.e.classList.toggle('on',on);r.e.setAttribute('stroke-width',20*u);
+ CITIES.forEach((c,i)=>{const on=vis(i),wl=!on&&!!S.w[KEYS[i]],inO=c[1]===open,r=KR[i],show=on||inO||wl;
+ r.e.style.display=show?'':'none';if(!show)return;r.e.classList.toggle('on',on);r.e.classList.toggle('w',wl);r.e.setAttribute('stroke-width',20*u);
  r.d.setAttribute('r',(on?5:inO?4.2:2.8)*u);r.d.setAttribute('stroke-width',(on?1.6:1)*u);
- const lt=inO||(on&&curK>=2);r.t.style.display=lt?'':'none';r.t.setAttribute('font-size',11*u);r.t.setAttribute('y',-8*u);r.t.setAttribute('stroke-width',3*u);r.t.style.opacity=on?1:.75})}
+ const lt=inO||((on||wl)&&curK>=2);r.t.style.display=lt?'':'none';r.t.setAttribute('font-size',11*u);r.t.setAttribute('y',-8*u);r.t.setAttribute('stroke-width',3*u);r.t.style.opacity=on?1:.75})}
 new ResizeObserver(()=>{const b=$('#svg').getBoundingClientRect();if(b.width){sc=Math.min(b.width/W,b.height/H);sizes()}gsize()}).observe($('#stage'));
 // globe
 const gl=$('#gl'),gx=gl.getContext('2d'),gp=d3.geoOrthographic().clipAngle(90),gpath=d3.geoPath(gp,gx),grat=d3.geoGraticule10();
@@ -185,8 +199,15 @@ function gfly(lon,lat){const a=[...rot],b=[-lon,-lat];while(b[0]-a[0]>180)b[0]-=
 function toast(m){const t=$('#toast');t.innerHTML=m+' <u id="un">Undo</u>';t.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('s'),3000);$('#un').onclick=()=>{S=JSON.parse(undoS);save();refresh();t.classList.remove('s')}}
 function tog(j){undoS=JSON.stringify(S);const k=KEYS[j],ci=CITIES[j][1],was=ST[ci];if(S.k[k])delete S.k[k];else S.k[k]=1;save();refresh();
  if(S.k[k]&&vm=='map'&&tab=='m')ripple(j);
+ if(ST[ci]==2&&was!=2&&S.k[k])complete(ci);
  toast(ST[ci]==2&&was!=2?flag(ci)+' '+NAMES[ci]+' complete':CITIES[j][0]+(S.k[k]?' marked':' unmarked'))}
 function ripple(j){const c=CITIES[j],p=proj([c[3],c[2]]),u=1/(curK*sc);d3.select('#z').append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4*u).attr('fill','none').attr('stroke',CL[c[1]]||'#fff').attr('stroke-width',3*u).style('pointer-events','none').transition().duration(800).ease(d3.easeCubicOut).attr('r',34*u).attr('stroke-width',.5*u).style('opacity',0).remove()}
+function togW(j){undoS=JSON.stringify(S);const k=KEYS[j];if(S.w[k])delete S.w[k];else S.w[k]=1;save();refresh();toast(CITIES[j][0]+(S.w[k]?' added to wishlist':' removed from wishlist'))}
+function stamp(i){const t=CC[i].length,d=CC[i].filter(vis).length,c=CL[i]||'#888',n=NAMES[i],h=[...n].reduce((a,x)=>(a*31+x.charCodeAt(0))|0,7),rot=(Math.abs(h)%25)-12,fs=n.length>16?7.5:n.length>11?9:11;
+ return `<svg viewBox="0 0 100 100" class="sp" style="transform:rotate(${rot}deg)"><circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="40" text-anchor="middle" font-size="17">${flag(i)}</text><text x="50" y="56" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${c}">${n.toUpperCase()}</text><text x="50" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="${c}">${d==t?'COMPLETE ✓':d+' / '+t}</text></svg>`}
+function complete(i){const o=$('#cm');o.innerHTML=`<div class="big">${stamp(i)}</div><div>${NAMES[i]} complete</div>`;o.classList.add('o');clearTimeout(complete.t);complete.t=setTimeout(()=>o.classList.remove('o'),2300)}
+$('#cm').onclick=()=>$('#cm').classList.remove('o');
+const COLL=[['Most visited cities','Most international visitors in 2025, per Euromonitor','Bangkok,Hong Kong,London,Macau,Istanbul,Dubai,Antalya,Paris,Kuala Lumpur'],['Trending on TikTok and Google','What travellers are searching for in 2026','Lisbon,Prague,Mexico City,Copenhagen,Budapest,Florence,Naples,Tokyo'],['Iberia','Portugal and Spain','Lisbon,Porto,Madrid,Barcelona,Seville,Valencia,Bilbao'],['European city breaks','Classic weekends away','Paris,Rome,Barcelona,Amsterdam,Prague,Vienna,Budapest,Berlin,Edinburgh,Athens'],['Asia essentials','From Tokyo to Hanoi','Tokyo,Kyoto,Seoul,Bangkok,Singapore,Hanoi,Beijing,Hong Kong,Mumbai'],['The Americas','North to South','New York,Los Angeles,Mexico City,Havana,Rio de Janeiro,Buenos Aires,Toronto,Lima'],['Sun and sea','Beach and resort cities','Cancun,Phuket,Denpasar,Miami,Antalya,Dubai']].map(([t,s,l])=>({t,s,js:l.split(',').map(n=>CITIES.findIndex(c=>c[0]==n)).filter(j=>j>=0)}));
 function bigPoly(f){let g=f.geometry;if(g.type=='MultiPolygon'){let best=0,bg=null;g.coordinates.forEach(c=>{const a=d3.geoArea({type:'Polygon',coordinates:c});if(a>best){best=a;bg=c}});g={type:'Polygon',coordinates:bg}}return g}
 function fly(b,kmax){const dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1],k=Math.max(1,Math.min(kmax,.55/Math.max(dx/W,dy/H))),x=(b[0][0]+b[1][0])/2,y=(b[0][1]+b[1][1])/2;
  d3.select('#svg').transition().duration(900).call(zoom.transform,d3.zoomIdentity.translate(W/2-k*x,H/2-k*y*1+(-H*.12)).scale(k))}
@@ -195,37 +216,40 @@ function closeC(){if(open<0)return;open=-1;$('#sheet').classList.remove('o');siz
 function renderSheet(){if(open<0)return;const i=open,t=CC[i].length,d=CC[i].filter(vis).length,s=ST[i];
  $('#sheet').innerHTML=`<h4><span style="font-size:30px">${flag(i)}</span>${NAMES[i]}<button class="x" id="cx" aria-label="Close">×</button></h4><div class="sub">${s==2?'Complete · all '+t+(t==1?' city':' cities'):d+' of '+t+(t==1?' city':' cities')+' visited'}</div><div class="sg2">${CC[i].map(j=>`<i style="background:${vis(j)?CL[i]:'var(--chip)'}"></i>`).join('')}</div>`+
  CC[i].map(j=>row(j,CITIES[j][0],'','')).join('');}
-$('#sheet').onclick=e=>{if(e.target.closest('#cx'))return closeC();const r=e.target.closest('.r');if(r)tog(+r.dataset.j)};
+$('#sheet').onclick=e=>{if(e.target.closest('#cx'))return closeC();const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const r=e.target.closest('.r');if(r)tog(+r.dataset.j)};
 $('#stage').addEventListener('pointerdown',()=>{},{passive:true});
 const num=n=>n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n/1e3)+'K';
 const tick='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function row(j,name,sub,fl,cls){const on=vis(j);return `<div class="r ${cls||''} ${on?'on':''}" data-j="${j}">${fl?`<div class="fl">${fl}</div>`:''}<div class="t"><b>${name}</b><span>${sub}</span></div><div class="ck">${on?tick:''}</div></div>`}
+function row(j,name,sub,fl,cls){const on=vis(j);return `<div class="r ${cls||''} ${on?'on':''}" data-j="${j}">${fl?`<div class="fl">${fl}</div>`:''}<div class="t"><b>${name}</b><span>${sub}</span></div>${on?'':`<button class="hr ${S.w[KEYS[j]]?'on':''}" data-w="${j}" aria-label="Wishlist">${S.w[KEYS[j]]?'♥':'♡'}</button>`}<div class="ck">${on?tick:''}</div></div>`}
 const ring=(p,s,w)=>{const r=(s-w)/2,C=2*Math.PI*r;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="transform:rotate(-90deg);flex:none"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--chip)" stroke-width="${w}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--done)" stroke-width="${w}" stroke-linecap="butt" stroke-dasharray="${C*p} ${C}" style="transition:stroke-dasharray .6s"/></svg>`};
 // tabs
-const I={m:'<path d="M3 12a9 9 0 1018 0 9 9 0 10-18 0M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/>',p:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0114 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',s:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-const TL={m:'Map',p:'Places',s:'Stats'};
+const I={m:'<path d="M3 12a9 9 0 1018 0 9 9 0 10-18 0M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/>',p:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0114 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',e:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',s:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const TL={m:'Map',p:'Places',e:'Explore',s:'Passport'};
 $('#tabs').innerHTML=Object.keys(TL).map(t=>`<button data-t="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[t]}</svg>${TL[t]}</button>`).join('');
 function go(t){tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('a',b.dataset.t==t));render();if(t=='m')setTimeout(()=>{gsize();sizes()},0)}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;vm=b.dataset.m;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('a',x==b));$('#stage').classList.toggle('globe',vm=='globe');setTimeout(()=>{gsize();sizes()},0)};
 $('#qp').oninput=render;
-$('#lp').onclick=e=>{const r=e.target.closest('.r');if(r)return tog(+r.dataset.j);const h=e.target.closest('.ch');if(h){go('m');setTimeout(()=>openC(+h.dataset.c,1),80)}};
+$('#ex').onclick=e=>{const b=e.target.closest('[data-j]');if(b)return tog(+b.dataset.j);const n=e.target.closest('[data-c]');if(n){go('m');setTimeout(()=>openC(+n.dataset.c,1),80)}};
+$('#lp').onclick=e=>{const hh=e.target.closest('.hr');if(hh)return togW(+hh.dataset.w);const r=e.target.closest('.r');if(r)return tog(+r.dataset.j);const h=e.target.closest('.ch');if(h){go('m');setTimeout(()=>openC(+h.dataset.c,1),80)}};
 const MS=[[1,'First step'],[5,'On the road'],[10,'Explorer'],[25,'Well-travelled'],[50,'Globetrotter'],[75,'Seasoned traveller'],[100,'Century club'],[150,'Most of the world'],[N,'Completionist']];
 function render(){const vc=HAS.filter(i=>ST[i]>0).length,dc=HAS.filter(i=>ST[i]==2).length,nk=CITIES.filter((c,i)=>vis(i)).length;
  $('#hint').style.display=(nk==0&&open<0&&tab=='m')?'':'none';
  $('#tl').innerHTML=`<b>${vc}</b><span>${vc==1?'country':'countries'}<br>${nk} ${nk==1?'city':'cities'}</span>`;
  if(tab=='p'){const q=norm($('#qp').value.trim());
-  $('#fp').innerHTML=[['a','All'],['v','Visited'],['d','Complete'],...CS.map((l,i)=>[i,l])].map(([k,l])=>`<button data-f="${k}" class="${k==fp?'a':''}">${l}</button>`).join('');
+  $('#fp').innerHTML=[['a','All'],['v','Visited'],['d','Complete'],['w','Wishlist'],...CS.map((l,i)=>[i,l])].map(([k,l])=>`<button data-f="${k}" class="${k==fp?'a':''}">${l}</button>`).join('');
   $('#fp').onclick=e=>{const b=e.target.closest('button');if(b){fp=b.dataset.f;render()}};
-  const L=HAS.filter(i=>{if(fp=='v'&&!ST[i])return false;if(fp=='d'&&ST[i]!=2)return false;if(fp!='a'&&fp!='v'&&fp!='d'&&META[i][1]!=+fp)return false;
+  const L=HAS.filter(i=>{if(fp=='v'&&!ST[i])return false;if(fp=='d'&&ST[i]!=2)return false;if(fp=='w'&&!CC[i].some(j=>S.w[KEYS[j]]))return false;if(fp!='a'&&fp!='v'&&fp!='d'&&fp!='w'&&META[i][1]!=+fp)return false;
    return !q||norm(NAMES[i]).includes(q)||CC[i].some(j=>norm(CITIES[j][0]).includes(q))}).sort((a,b)=>NAMES[a].localeCompare(NAMES[b]));
   $('#lp').innerHTML=L.map(i=>{const t=CC[i].length;if(t==1)return `<div class="cn">${row(CC[i][0],NAMES[i],CITIES[CC[i][0]][0],flag(i),'s')}</div>`;
    const d=CC[i].filter(vis).length;return `<div class="cn"><div class="ch" data-c="${i}"><div class="fl">${flag(i)}</div><b>${NAMES[i]}</b><span class="pr" style="${CL[i]?'background:'+CL[i]+';color:#101408':''}">${d} of ${t}</span></div>${CC[i].map(j=>row(j,CITIES[j][0],'','')).join('')}</div>`}).join('')||'<div class="emp">Nothing found. Only major cities are listed.</div>'}
+ if(tab=='e'){const nu=HAS.filter(i=>ST[i]==1).map(i=>({i,l:CC[i].filter(j=>!vis(j))})).sort((a,b)=>a.l.length-b.l.length).slice(0,5);
+  $('#ex').innerHTML=`<h2 class="t1">Explore</h2>`+(nu.length?`<h3>Almost complete</h3>`+nu.map(x=>`<div class="nx" data-c="${x.i}"><div class="fl">${flag(x.i)}</div><div class="t"><b>${NAMES[x.i]}</b><span>${x.l.length} left: ${x.l.map(j=>CITIES[j][0]).join(', ')}</span></div></div>`).join(''):'')+COLL.map(c=>{const d=c.js.filter(vis).length,n=c.js.length;return `<h3 class="cs" style="margin-bottom:2px">${c.t}<span>${d} / ${n}</span></h3><p>${c.s}</p><div class="bar"><i style="width:${d/n*100}%;background:${RAMP(d/n)}"></i></div><div class="cc">${c.js.map(j=>`<button class="ch2 ${vis(j)?'on':''}" data-j="${j}">${flag(CITIES[j][1])} ${CITIES[j][0]}</button>`).join('')}</div>`}).join('')}
  if(tab=='s'){const sl=HAS.filter(i=>ST[i]>0).sort((a,b)=>(CC[b].filter(vis).length/CC[b].length)-(CC[a].filter(vis).length/CC[a].length)||NAMES[a].localeCompare(NAMES[b])),pct=vc/N,nx=MS.find(m=>vc<m[0]),ct=CONT.map((c,i)=>{const all=HAS.filter(j=>META[j][1]==i);return[all.length,all.filter(j=>ST[j]==1).length,all.filter(j=>ST[j]==2).length]}),cr=ct.filter(x=>x[1]+x[2]>0).length;
   $('#st').innerHTML=`<div class="hero"><div><b>${vc}</b><span>of ${N} countries visited</span></div>${ring(pct,96,12)}</div>
   <div class="g3"><div><b>${nk}</b><span>of ${CITIES.length} cities</span></div><div><b>${dc}</b><span>countries complete</span></div><div><b>${cr}/6</b><span>continents</span></div></div>
   <div class="row" style="margin-top:14px"><button class="btn p" id="po">Make a poster to share</button></div>
-  <h3>Stamps</h3>${sl.length?`<div class="sg">${sl.map(i=>`<div class="st" data-c="${i}" style="border-bottom-color:${CL[i]}"><div class="fl2">${flag(i)}</div><b>${NAMES[i]}</b><span>${CC[i].filter(vis).length} of ${CC[i].length}</span></div>`).join('')}</div>`:'<p>Tick a city to collect your first stamp.</p>'}
+  <h3>Your passport</h3>${sl.length?`<div class="sg">${sl.map(i=>`<div class="st" data-c="${i}">${stamp(i)}</div>`).join('')}</div>`:'<p>Tick a city to collect your first stamp.</p>'}
   <h3>Continents</h3>${ct.map((x,i)=>`<div class="cb"><div class="l">${CONT[i]}<span>${x[1]+x[2]} of ${x[0]}${x[2]?' · '+x[2]+' complete':''}</span></div><div class="bar"><i style="width:${x[2]/x[0]*100}%;background:var(--done)"></i><i style="width:${x[1]/x[0]*100}%;background:var(--part)"></i></div></div>`).join('')}
   <h3>Ranks</h3>${MS.map(m=>{const e=vc>=m[0],n=nx&&nx[0]==m[0];return `<div class="ms ${e?'e':''} ${n?'n':''}"><div class="bd">${e?'✓':m[0]}</div><div class="t"><b>${m[1]}</b><span>${m[0]==N?'Every country':m[0]+(m[0]==1?' country':' countries')}${n?' · '+(m[0]-vc)+' to go':''}</span></div></div>`}).join('')}
   <h3>Appearance</h3><div class="sw">${[['ocean','Ocean'],['light','Light'],['dark','Midnight'],['blueprint','Blueprint'],['auto','Match phone']].map(t=>`<button data-th="${t[0]}" class="${S.th==t[0]?'a':''}">${t[1]}</button>`).join('')}</div>
@@ -234,8 +258,8 @@ function render(){const vc=HAS.filter(i=>ST[i]>0).length,dc=HAS.filter(i=>ST[i]=
   $('#st').onclick=e=>{const t=e.target.closest('[data-th]');if(t){S.th=t.dataset.th;save();theme();refresh();return}const s=e.target.closest('.st');if(s){go('m');setTimeout(()=>openC(+s.dataset.c,1),80)}};
   $('#po').onclick=poster;
   $('#cp').onclick=async()=>{const s=JSON.stringify(S);$('#bk').value=s;try{await navigator.clipboard.writeText(s);$('#cp').textContent='Copied'}catch(e){$('#bk').select();$('#cp').textContent='Copy it from the box'}};
-  $('#rs').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o.k)throw 0;S={k:o.k,th:o.th||'ocean'};save();theme();refresh()}catch(e){$('#rs').textContent='Not a valid backup'}};
-  let ar=0;$('#rst').onclick=function(){if(!ar){ar=1;this.textContent='Tap again to erase everything';setTimeout(()=>{ar=0;this.textContent='Erase everything'},3000)}else{S.k={};save();refresh()}}}}
+  $('#rs').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o.k)throw 0;S={k:o.k,w:o.w||{},th:o.th||'ocean'};save();theme();refresh()}catch(e){$('#rs').textContent='Not a valid backup'}};
+  let ar=0;$('#rst').onclick=function(){if(!ar){ar=1;this.textContent='Tap again to erase everything';setTimeout(()=>{ar=0;this.textContent='Erase everything'},3000)}else{S.k={};S.w={};save();refresh()}}}}
 function poster(){try{const w=1080,h=1350,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),F='"Schibsted Grotesk",system-ui,-apple-system,sans-serif';
  const vc=HAS.filter(i=>ST[i]>0).length,nk=CITIES.filter((c,i)=>vis(i)).length,dc=HAS.filter(i=>ST[i]==2).length;
  x.fillStyle=col.bg;x.fillRect(0,0,w,h);
@@ -251,12 +275,9 @@ function poster(){try{const w=1080,h=1350,c=document.createElement('canvas');c.w
  x.textAlign='right';x.fillStyle=col.ink;x.font='800 40px '+F;x.fillText('Stamped',w-60,gy+30);x.fillStyle=col.mute;x.font='600 28px '+F;x.fillText(String(new Date().getFullYear()),w-60,gy+70);
  $('#ov img').src=c.toDataURL('image/png');$('#ov').classList.add('o')}catch(e){alert&&0}}
 function refresh(){calc();cp.style('fill',f=>CL[f.__i]||null).classed('v',f=>ST[f.__i]>0);cp.filter(f=>ST[f.__i]>0).raise();sizes();gdraw();render();renderSheet()}
-// home screen icon: a stamp
-try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#0e1217';x.fillRect(0,0,180,180);x.strokeStyle='#34c46a';x.lineWidth=7;x.beginPath();x.arc(90,90,62,0,7);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(90,90,52,0,7);x.stroke();
- x.lineWidth=13;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#eef2f5';x.beginPath();x.moveTo(62,92);x.lineTo(83,113);x.lineTo(121,70);x.stroke();
- const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}
 $('#ovx').onclick=()=>$('#ov').classList.remove('o');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.th=='auto')theme()});
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 theme();go('m');refresh();
 </script>
 </body>
